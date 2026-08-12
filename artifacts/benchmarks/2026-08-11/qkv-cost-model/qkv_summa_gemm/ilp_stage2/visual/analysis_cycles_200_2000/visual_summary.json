@@ -1,0 +1,31 @@
+{
+  "case_dir": "/workspace/tilelang-samples/samples/final_test/results/summa-costmodel-20260811/qkv_summa_gemm/ilp_stage2",
+  "outputs": {
+    "engine_commands": "/workspace/tilelang-samples/samples/final_test/results/summa-costmodel-20260811/qkv_summa_gemm/ilp_stage2/visual/analysis_cycles_200_2000/measured_engine_commands.png",
+    "memory_transactions": "/workspace/tilelang-samples/samples/final_test/results/summa-costmodel-20260811/qkv_summa_gemm/ilp_stage2/visual/analysis_cycles_200_2000/measured_memory_transactions.png",
+    "trace_data": "/workspace/tilelang-samples/samples/final_test/results/summa-costmodel-20260811/qkv_summa_gemm/ilp_stage2/visual/analysis_cycles_200_2000/measured_trace.json",
+    "mapping_summary": "/workspace/tilelang-samples/samples/final_test/results/summa-costmodel-20260811/qkv_summa_gemm/ilp_stage2/visual/analysis_cycles_200_2000/mapping_summary.json",
+    "event_counts": {
+      "displayed_engine_commands": 25,
+      "displayed_memory_transactions": 148,
+      "total_engine_commands": 34,
+      "total_memory_transactions": 156
+    },
+    "displayed_cycle_window": [
+      332.0,
+      1637.0
+    ],
+    "engine_event_coverage": {
+      "odma": "dmaPreProc -> dmaEventDone",
+      "tensor_core": "tcStart -> TensorCore Calc done",
+      "vector_core": "Issuing -> Completed MinorExecute events",
+      "complete": true
+    },
+    "unmatched_events": {
+      "odma_end": 12
+    },
+    "planned": "/workspace/tilelang-samples/samples/final_test/results/summa-costmodel-20260811/qkv_summa_gemm/ilp_stage2/visual/analysis_cycles_200_2000/planned_ilp.png",
+    "planned_unrolled": "/workspace/tilelang-samples/samples/final_test/results/summa-costmodel-20260811/qkv_summa_gemm/ilp_stage2/visual/analysis_cycles_200_2000/planned_ilp_unrolled.png",
+    "prediction_vs_measured": "/workspace/tilelang-samples/samples/final_test/results/summa-costmodel-20260811/qkv_summa_gemm/ilp_stage2/visual/analysis_cycles_200_2000/prediction_vs_measured.md"
+  }
+}

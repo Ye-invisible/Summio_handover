@@ -1,0 +1,174 @@
+From 92048665cc20f7a617d6ad86a65f8bab56aed21d Mon Sep 17 00:00:00 2001
+From: Ye-invisible <ysmjcxr9e@163.com>
+Date: Fri, 7 Aug 2026 18:38:50 +0800
+Subject: [PATCH] fix(build): package HiGHS with ILP builds
+
+---
+ .github/workflows/dist.yml |  9 ++++
+ CMakeLists.txt             | 96 ++++++++++++++++++++++----------------
+ pyproject.toml             |  2 +
+ 3 files changed, 67 insertions(+), 40 deletions(-)
+
+diff --git a/.github/workflows/dist.yml b/.github/workflows/dist.yml
+index 98d213a9..867ded14 100644
+--- a/.github/workflows/dist.yml
++++ b/.github/workflows/dist.yml
+@@ -77,6 +77,10 @@ jobs:
+         run: |
+           uv run --no-project --with=build -m -- build --sdist --outdir=dist
+ 
++      - name: Verify SDist contains HiGHS
++        run: |
++          tar -tzf dist/*.tar.gz | grep -q '/3rdparty/highs/CMakeLists.txt$'
++
+       - name: Setup ccache
+         uses: hendrikmuhs/ccache-action@v1
+         with:
+@@ -97,6 +101,11 @@ jobs:
+           cd "${TEMP_DIR}"
+           uv pip install -v dist/*.tar.gz
+           python3 -c "import tilelang; print(tilelang.__version__)"
++          TILELANG_LIBRARY="$(python3 -c 'import pathlib, tilelang; print(next((pathlib.Path(tilelang.__file__).parent / "lib").glob("libtilelang.*")))')"
++          if otool -L "${TILELANG_LIBRARY}" | grep -q 'libhighs'; then
++            echo "libtilelang must not have a runtime dependency on libhighs"
++            exit 1
++          fi
+ 
+       - name: Upload SDist
+         # Not PR to save artifact storage, as SDist is only needed for releases.
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 18083d57..c1e13de9 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -303,47 +303,59 @@ file(GLOB TILE_LANG_SRCS
+   src/target/intrin_rule*.cc
+ )
+ 
+-set(TILELANG_HIGHS_INSTALL_DIR
+-    "${CMAKE_CURRENT_BINARY_DIR}/3rdparty/highs-install"
+-    CACHE PATH "Install prefix for the vendored HiGHS build")
+-set(TILELANG_HIGHS_SOURCE_DIR
+-    "${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/highs"
+-    CACHE PATH "Source directory for the vendored HiGHS submodule")
+-set(TILELANG_HIGHS_INCLUDE_DIR
+-    "${TILELANG_HIGHS_INSTALL_DIR}/include")
+-set(TILELANG_HIGHS_LIBRARY
+-    "${TILELANG_HIGHS_INSTALL_DIR}/lib/libhighs.so")
+-
+-if(NOT EXISTS "${TILELANG_HIGHS_SOURCE_DIR}/CMakeLists.txt")
+-  message(FATAL_ERROR
+-    "HiGHS source is missing. Please run `git submodule update --init --recursive` "
+-    "to fetch 3rdparty/highs.")
+-endif()
+-
+-ExternalProject_Add(tilelang_highs
+-  SOURCE_DIR "${TILELANG_HIGHS_SOURCE_DIR}"
+-  CMAKE_ARGS
+-    -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}
+-    -DCMAKE_INSTALL_PREFIX=${TILELANG_HIGHS_INSTALL_DIR}
+-    -DBUILD_SHARED_LIBS=ON
+-    -DHIGHS_BUILD_SHARED=ON
+-    -DHIGHS_BUILD_STATIC=OFF
+-    -DHIGHS_BUILD_EXAMPLES=OFF
+-    -DHIGHS_BUILD_TESTING=OFF
+-    -DHIGHS_BUILD_PYTHON=OFF
+-  BUILD_BYPRODUCTS
+-    "${TILELANG_HIGHS_LIBRARY}"
+-  UPDATE_DISCONNECTED TRUE
+-  INSTALL_DIR "${TILELANG_HIGHS_INSTALL_DIR}"
++# The ILP passes and their solver are part of the Sunmmio backend. Keep them out
++# of backend-disabled builds so a regular TileLang build does not require HiGHS.
++set(TILELANG_SUNMMIO_ILP_SRCS
++  "${CMAKE_CURRENT_SOURCE_DIR}/src/transform/inject_sunmmio_pipeline_ilp.cc"
++  "${CMAKE_CURRENT_SOURCE_DIR}/src/transform/sunmmio_pipeline_planning_ilp.cc"
+ )
+-
+-if(NOT EXISTS "${TILELANG_HIGHS_INCLUDE_DIR}/highs/Highs.h")
+-  message(STATUS "TileLang: HiGHS headers will be installed to ${TILELANG_HIGHS_INSTALL_DIR}")
+-endif()
+-list(APPEND TILE_LANG_INCLUDES ${TILELANG_HIGHS_INCLUDE_DIR})
+-list(APPEND TILE_LANG_INCLUDES ${TILELANG_HIGHS_INCLUDE_DIR}/highs)
++list(REMOVE_ITEM TILE_LANG_SRCS ${TILELANG_SUNMMIO_ILP_SRCS})
+ 
+ if(USE_SUNMMIO)
++  list(APPEND TILE_LANG_SRCS ${TILELANG_SUNMMIO_ILP_SRCS})
++
++  set(TILELANG_HIGHS_INSTALL_DIR
++      "${CMAKE_CURRENT_BINARY_DIR}/3rdparty/highs-install"
++      CACHE PATH "Install prefix for the vendored HiGHS build")
++  set(TILELANG_HIGHS_SOURCE_DIR
++      "${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/highs"
++      CACHE PATH "Source directory for the vendored HiGHS submodule")
++  set(TILELANG_HIGHS_INCLUDE_DIR
++      "${TILELANG_HIGHS_INSTALL_DIR}/include")
++  set(TILELANG_HIGHS_LIBRARY
++      "${TILELANG_HIGHS_INSTALL_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}highs${CMAKE_STATIC_LIBRARY_SUFFIX}")
++
++  if(NOT EXISTS "${TILELANG_HIGHS_SOURCE_DIR}/CMakeLists.txt")
++    message(FATAL_ERROR
++      "HiGHS source is missing. Please run `git submodule update --init --recursive` "
++      "to fetch 3rdparty/highs.")
++  endif()
++
++  # HiGHS is an implementation detail of libtilelang. Static linking keeps the
++  # installed package self-contained and avoids exposing a HiGHS SONAME/ABI.
++  ExternalProject_Add(tilelang_highs
++    SOURCE_DIR "${TILELANG_HIGHS_SOURCE_DIR}"
++    CMAKE_ARGS
++      -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}
++      -DCMAKE_INSTALL_PREFIX=${TILELANG_HIGHS_INSTALL_DIR}
++      -DCMAKE_INSTALL_LIBDIR=lib
++      -DBUILD_SHARED_LIBS=OFF
++      -DBUILD_CXX_EXE=OFF
++      -DBUILD_EXAMPLES=OFF
++      -DBUILD_TESTING=OFF
++      -DZLIB=OFF
++    BUILD_BYPRODUCTS
++      "${TILELANG_HIGHS_LIBRARY}"
++    UPDATE_DISCONNECTED TRUE
++    INSTALL_DIR "${TILELANG_HIGHS_INSTALL_DIR}"
++  )
++
++  if(NOT EXISTS "${TILELANG_HIGHS_INCLUDE_DIR}/highs/Highs.h")
++    message(STATUS "TileLang: HiGHS headers will be installed to ${TILELANG_HIGHS_INSTALL_DIR}")
++  endif()
++  list(APPEND TILE_LANG_INCLUDES ${TILELANG_HIGHS_INCLUDE_DIR})
++  list(APPEND TILE_LANG_INCLUDES ${TILELANG_HIGHS_INCLUDE_DIR}/highs)
++
+   file(GLOB TILE_LANG_SUNMMIO_SRCS
+     src/target/sunmmio/codegen_sunmmio.cc
+     src/target/sunmmio/sunmmio_codegen_tiles_loop.cc
+@@ -570,11 +582,15 @@ endif()
+ if(TARGET llvm-headers)
+   add_dependencies(tilelang_objs llvm-headers)
+ endif()
+-add_dependencies(tilelang_objs tilelang_highs)
++if(USE_SUNMMIO)
++  add_dependencies(tilelang_objs tilelang_highs)
++endif()
+ 
+ add_library(tilelang SHARED $<TARGET_OBJECTS:tilelang_objs>)
+ target_link_libraries(tilelang PUBLIC tvm)
+-target_link_libraries(tilelang PRIVATE ${TILELANG_HIGHS_LIBRARY})
++if(USE_SUNMMIO)
++  target_link_libraries(tilelang PRIVATE ${TILELANG_HIGHS_LIBRARY})
++endif()
+ 
+ set(TILELANG_NPUIR_TOOL_TARGETS)
+ if(USE_SUNMMIO)
+diff --git a/pyproject.toml b/pyproject.toml
+index 9f2dbfa9..4f8891fd 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -119,6 +119,8 @@ include = [
+     # Composable Kernel
+     "3rdparty/composable_kernel/include",
+     "3rdparty/composable_kernel/library",
++    # HiGHS is required to build the Sunmmio ILP pipeline planner.
++    "3rdparty/highs",
+     "testing/**",
+     "examples/**",
+ ]
+-- 
+2.34.1
+

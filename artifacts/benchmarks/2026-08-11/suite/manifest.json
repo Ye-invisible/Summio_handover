@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "run_id": "suite-no-asymmetric-20260811",
+  "cases": [
+    "fork_join_gemm",
+    "ffn_dynamic",
+    "flash_attention",
+    "qkv_summa_gemm"
+  ],
+  "calibrations": {
+    "fork_join_gemm": {
+      "schema_version": 2,
+      "trace": "/workspace/tilelang-samples/samples/final_test/results/suite-no-asymmetric-20260811/calibration/fork_join_gemm/fork_join_gemm/serial/measured/trace/m5out/operation_trace.log",
+      "commands": {
+        "odma0:bytes=2048": {
+          "count": 24,
+          "min_cycles": 71.0,
+          "median_cycles": 71.0,
+          "max_cycles": 72.0
+        },
+        "odma0:bytes=4096": {
+          "count": 4,
+          "min_cycles": 14.0,
+          "median_cycles": 14.0,
+          "max_cycles": 14.0
+        },
+        "odma1:bytes=2048": {
+          "count": 16,
+          "min_cycles": 14.0,
+          "median_cycles": 14.0,
+          "max_cycles": 14.0
+        },
+        "tensor_core": {
+          "count": 32,
+          "min_cycles": 38.0,
+          "median_cycles": 38.0,
+          "max_cycles": 38.0
+        },
+        "vector_core": {
+          "count": 204,
+          "min_cycles": 1.0,
+          "median_cycles": 6.0,
+          "max_cycles": 14.0
+        }
+      },
+      "longest_median_cost": 71.0,
+      "recommended_ilp_faster": "auto",
+      "rule": "Preserve per-resource measured costs and use the compiler's resource-aware auto scaling."
+    }
+  },
+  "recommended_ilp_faster": "auto",
+  "solver_complexity_floor": 20,
+  "selected_ilp_faster": "auto"
+}

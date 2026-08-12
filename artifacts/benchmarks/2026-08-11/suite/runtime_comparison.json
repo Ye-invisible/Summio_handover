@@ -1,0 +1,86 @@
+[
+  {
+    "kernel": "ffn_dynamic",
+    "mode": "serial",
+    "cycles": 254055,
+    "speedup_vs_serial": 1.0,
+    "mismatched": 0
+  },
+  {
+    "kernel": "ffn_dynamic",
+    "mode": "greedy",
+    "cycles": 183439,
+    "speedup_vs_serial": 1.3849563070012374,
+    "mismatched": 0
+  },
+  {
+    "kernel": "ffn_dynamic",
+    "mode": "ilp",
+    "cycles": 185356,
+    "speedup_vs_serial": 1.3706327283713502,
+    "mismatched": 0
+  },
+  {
+    "kernel": "flash_attention",
+    "mode": "serial",
+    "cycles": 81254,
+    "speedup_vs_serial": 1.0,
+    "mismatched": 0
+  },
+  {
+    "kernel": "flash_attention",
+    "mode": "greedy",
+    "cycles": 84551,
+    "speedup_vs_serial": 0.9610057834916205,
+    "mismatched": 0
+  },
+  {
+    "kernel": "flash_attention",
+    "mode": "ilp",
+    "cycles": 78432,
+    "speedup_vs_serial": 1.0359802121583028,
+    "mismatched": 0
+  },
+  {
+    "kernel": "fork_join_gemm",
+    "mode": "serial",
+    "cycles": 30986,
+    "speedup_vs_serial": 1.0,
+    "mismatched": 0
+  },
+  {
+    "kernel": "fork_join_gemm",
+    "mode": "greedy",
+    "cycles": 26444,
+    "speedup_vs_serial": 1.1717591892300712,
+    "mismatched": 0
+  },
+  {
+    "kernel": "fork_join_gemm",
+    "mode": "ilp",
+    "cycles": 26286,
+    "speedup_vs_serial": 1.1788024043216923,
+    "mismatched": 0
+  },
+  {
+    "kernel": "qkv_summa_gemm",
+    "mode": "serial",
+    "cycles": 8320,
+    "speedup_vs_serial": 1.0,
+    "mismatched": 0
+  },
+  {
+    "kernel": "qkv_summa_gemm",
+    "mode": "greedy",
+    "cycles": 7904,
+    "speedup_vs_serial": 1.0526315789473684,
+    "mismatched": 0
+  },
+  {
+    "kernel": "qkv_summa_gemm",
+    "mode": "ilp",
+    "cycles": 7932,
+    "speedup_vs_serial": 1.048915784165406,
+    "mismatched": 0
+  }
+]

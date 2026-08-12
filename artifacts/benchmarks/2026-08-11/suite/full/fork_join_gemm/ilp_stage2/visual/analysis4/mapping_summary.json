@@ -1,0 +1,13 @@
+{
+  "requested_iterations": 4,
+  "commands_per_iteration": 9,
+  "measured_commands": 37,
+  "mapped_commands": 36,
+  "vc_activity_records": 1,
+  "unmapped_commands": 1,
+  "aggregated_vc_micro_ops": 204,
+  "displayed_vc_micro_ops": 1,
+  "mapped_vc_micro_ops": 0,
+  "mapping": "ODMA/TC command template; VC static PC block plus planned command occurrence",
+  "iteration_source": "planned command template"
+}

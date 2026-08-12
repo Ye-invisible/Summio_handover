@@ -1,0 +1,127 @@
+{
+  "counts": {
+    "error": 0,
+    "info": 0,
+    "warning": 4
+  },
+  "diagnostics": [
+    {
+      "category": "analysis",
+      "code": "unmatched_fu_completions",
+      "evidence": [
+        {
+          "source_line": 8
+        },
+        {
+          "source_line": 69
+        },
+        {
+          "source_line": 83
+        },
+        {
+          "source_line": 102
+        },
+        {
+          "source_line": 129
+        },
+        {
+          "source_line": 154
+        },
+        {
+          "source_line": 179
+        },
+        {
+          "source_line": 201
+        },
+        {
+          "source_line": 237
+        },
+        {
+          "source_line": 273
+        },
+        {
+          "source_line": 295
+        },
+        {
+          "source_line": 331
+        },
+        {
+          "source_line": 366
+        },
+        {
+          "source_line": 385
+        },
+        {
+          "source_line": 405
+        },
+        {
+          "source_line": 419
+        },
+        {
+          "source_line": 438
+        },
+        {
+          "source_line": 458
+        },
+        {
+          "source_line": 487
+        },
+        {
+          "source_line": 522
+        }
+      ],
+      "id": "d000001",
+      "impact_metric_ids": [
+        "fu.lane_occupancy"
+      ],
+      "message": "22 FU completions in the selected window have no issue.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "unmatched_fu_issues",
+      "evidence": [
+        {
+          "source_line": 383266
+        },
+        {
+          "source_line": 383274
+        }
+      ],
+      "id": "d000002",
+      "impact_metric_ids": [
+        "fu.lane_occupancy"
+      ],
+      "message": "2 FU issues affecting the selected window have no completion.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "bandwidth_over_calibrated_capacity",
+      "evidence": [],
+      "id": "d000003",
+      "impact_metric_ids": [
+        "memory.dram.peak_window_utilization",
+        "memory.rsram.peak_window_utilization"
+      ],
+      "message": "34 bandwidth bins exceed calibrated shared read-plus-write capacity.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "trace_starts_after_zero",
+      "evidence": [],
+      "id": "d000004",
+      "impact_metric_ids": [],
+      "message": "The first timestamped line is tick 200000; the trace may not cover the full simulation.",
+      "remediation": null,
+      "severity": "warning"
+    }
+  ],
+  "run_id": "sha256:3c8dbd84faa0842240da9e6b608f7b8dea991ba3a1c0d6861708f27b5a633caa",
+  "schema": "gem5_trace_m0_diagnostics",
+  "schema_version": "0.2.0"
+}

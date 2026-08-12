@@ -1,0 +1,13 @@
+{
+  "kernel": "qkv_summa_gemm",
+  "mode": "greedy",
+  "num_stages": 2,
+  "pipeline_applied": true,
+  "effective_mode": "greedy",
+  "fallback": null,
+  "cycles": 7880,
+  "serial_cycles": 8320,
+  "speedup_vs_serial": 1.0558375634517767,
+  "max_abs": 0.00010538101196289062,
+  "mismatched": 0
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {"name": "fork_join_gemm", "kind": "comparison", "family": "fork_join", "short_iterations": 2, "full_iterations": 16, "minimum_faster": 10, "modes": ["serial", "greedy_stage2", "ilp_stage2"]},
+    {"name": "ffn_dynamic", "kind": "comparison", "family": "gated_ffn", "short_iterations": 2, "full_iterations": 8, "minimum_faster": 10, "modes": ["serial", "greedy_stage2", "ilp_stage2"]},
+    {"name": "flash_attention", "kind": "comparison", "family": "online_attention", "short_iterations": 2, "full_iterations": 4, "minimum_faster": 20, "modes": ["serial", "greedy_stage2", "ilp_stage2"]},
+    {"name": "qkv_summa_gemm", "kind": "comparison", "family": "collective_resident_weight", "short_iterations": 2, "full_iterations": 8, "minimum_faster": 10, "modes": ["serial", "greedy_stage2", "ilp_stage2"]},
+    {"name": "asymmetric_pipeline", "kind": "planner_stress", "family": "asymmetric_resource_chain", "short_iterations": 2, "full_iterations": 4, "minimum_faster": 100, "modes": ["greedy_stage2", "ilp_stage2"]}
+  ]
+}

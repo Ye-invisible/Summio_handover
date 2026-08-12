@@ -1,0 +1,24 @@
+{
+  "case_dir": "/workspace/tilelang-samples/samples/final_test/results/suite-no-asymmetric-20260811/calibration/fork_join_gemm/fork_join_gemm/serial",
+  "outputs": {
+    "vector_instructions": "/workspace/tilelang-samples/samples/final_test/results/suite-no-asymmetric-20260811/calibration/fork_join_gemm/fork_join_gemm/serial/measured/measured_vc_instructions.png",
+    "memory_transactions": "/workspace/tilelang-samples/samples/final_test/results/suite-no-asymmetric-20260811/calibration/fork_join_gemm/fork_join_gemm/serial/measured/measured_memory_transactions.png",
+    "trace_data": "/workspace/tilelang-samples/samples/final_test/results/suite-no-asymmetric-20260811/calibration/fork_join_gemm/fork_join_gemm/serial/measured/measured_trace.json",
+    "mapping_summary": "/workspace/tilelang-samples/samples/final_test/results/suite-no-asymmetric-20260811/calibration/fork_join_gemm/fork_join_gemm/serial/measured/mapping_summary.json",
+    "event_counts": {
+      "displayed_engine_commands": 0,
+      "displayed_memory_transactions": 0,
+      "total_engine_commands": 280,
+      "total_memory_transactions": 484
+    },
+    "displayed_cycle_window": null,
+    "engine_event_coverage": {
+      "odma": "dmaPreProc -> dmaEventDone",
+      "tensor_core": "tcStart -> TensorCore Calc done",
+      "vector_core": "Issuing -> Completed MinorExecute events",
+      "complete": true
+    },
+    "unmatched_events": {},
+    "trace_verification": "/workspace/tilelang-samples/samples/final_test/results/suite-no-asymmetric-20260811/calibration/fork_join_gemm/fork_join_gemm/serial/measured/trace_stats_verification.json"
+  }
+}

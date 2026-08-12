@@ -1,0 +1,157 @@
+{
+  "counts": {
+    "error": 0,
+    "info": 0,
+    "warning": 4
+  },
+  "diagnostics": [
+    {
+      "category": "analysis",
+      "code": "unmatched_odma_completions",
+      "evidence": [
+        {
+          "source_line": 1873
+        },
+        {
+          "source_line": 1875
+        },
+        {
+          "source_line": 1877
+        },
+        {
+          "source_line": 1879
+        },
+        {
+          "source_line": 1881
+        },
+        {
+          "source_line": 1883
+        },
+        {
+          "source_line": 1885
+        },
+        {
+          "source_line": 1887
+        },
+        {
+          "source_line": 1889
+        },
+        {
+          "source_line": 1891
+        },
+        {
+          "source_line": 1893
+        },
+        {
+          "source_line": 1895
+        },
+        {
+          "source_line": 1897
+        },
+        {
+          "source_line": 1899
+        },
+        {
+          "source_line": 1901
+        },
+        {
+          "source_line": 1903
+        }
+      ],
+      "id": "d000001",
+      "impact_metric_ids": [
+        "odma.completed_tasks"
+      ],
+      "message": "16 ODMA completions in the selected window have no observed start.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "unmatched_fu_issues",
+      "evidence": [
+        {
+          "source_line": 648626
+        },
+        {
+          "source_line": 648634
+        },
+        {
+          "source_line": 648642
+        },
+        {
+          "source_line": 648650
+        },
+        {
+          "source_line": 648658
+        },
+        {
+          "source_line": 648666
+        },
+        {
+          "source_line": 648674
+        },
+        {
+          "source_line": 648682
+        },
+        {
+          "source_line": 648690
+        },
+        {
+          "source_line": 648698
+        },
+        {
+          "source_line": 648706
+        },
+        {
+          "source_line": 648714
+        },
+        {
+          "source_line": 648722
+        },
+        {
+          "source_line": 648730
+        },
+        {
+          "source_line": 648738
+        },
+        {
+          "source_line": 648746
+        }
+      ],
+      "id": "d000002",
+      "impact_metric_ids": [
+        "fu.lane_occupancy"
+      ],
+      "message": "16 FU issues affecting the selected window have no completion.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "bandwidth_over_calibrated_capacity",
+      "evidence": [],
+      "id": "d000003",
+      "impact_metric_ids": [
+        "memory.dram.peak_window_utilization",
+        "memory.rsram.peak_window_utilization"
+      ],
+      "message": "23 bandwidth bins exceed calibrated shared read-plus-write capacity.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "trace_starts_after_zero",
+      "evidence": [],
+      "id": "d000004",
+      "impact_metric_ids": [],
+      "message": "The first timestamped line is tick 200000; the trace may not cover the full simulation.",
+      "remediation": null,
+      "severity": "warning"
+    }
+  ],
+  "run_id": "sha256:0860d507822560e73df6cce158a3078aa9f63012832caa5aaae145366d8c52e0",
+  "schema": "gem5_trace_m0_diagnostics",
+  "schema_version": "0.2.0"
+}

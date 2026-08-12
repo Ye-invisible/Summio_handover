@@ -1,0 +1,214 @@
+{
+  "counts": {
+    "error": 0,
+    "info": 0,
+    "warning": 10
+  },
+  "diagnostics": [
+    {
+      "category": "analysis",
+      "code": "trace_profile_address_region_mismatch",
+      "evidence": [
+        {
+          "source_line": 4
+        }
+      ],
+      "id": "d000001",
+      "impact_metric_ids": [
+        "memory.region_breakdown"
+      ],
+      "message": "The raw DTCM range for coms0 differs from the profile; the raw definition is authoritative.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "trace_profile_address_region_mismatch",
+      "evidence": [
+        {
+          "source_line": 8
+        }
+      ],
+      "id": "d000002",
+      "impact_metric_ids": [
+        "memory.region_breakdown"
+      ],
+      "message": "The raw DTCM range for coms1 differs from the profile; the raw definition is authoritative.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "trace_profile_address_region_mismatch",
+      "evidence": [
+        {
+          "source_line": 12
+        }
+      ],
+      "id": "d000003",
+      "impact_metric_ids": [
+        "memory.region_breakdown"
+      ],
+      "message": "The raw DTCM range for coms2 differs from the profile; the raw definition is authoritative.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "trace_profile_address_region_mismatch",
+      "evidence": [
+        {
+          "source_line": 16
+        }
+      ],
+      "id": "d000004",
+      "impact_metric_ids": [
+        "memory.region_breakdown"
+      ],
+      "message": "The raw DTCM range for coms3 differs from the profile; the raw definition is authoritative.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "trace_profile_address_region_mismatch",
+      "evidence": [
+        {
+          "source_line": 20
+        }
+      ],
+      "id": "d000005",
+      "impact_metric_ids": [
+        "memory.region_breakdown"
+      ],
+      "message": "The raw DTCM range for coms4 differs from the profile; the raw definition is authoritative.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "trace_profile_address_region_mismatch",
+      "evidence": [
+        {
+          "source_line": 24
+        }
+      ],
+      "id": "d000006",
+      "impact_metric_ids": [
+        "memory.region_breakdown"
+      ],
+      "message": "The raw DTCM range for coms5 differs from the profile; the raw definition is authoritative.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "trace_profile_address_region_mismatch",
+      "evidence": [
+        {
+          "source_line": 28
+        }
+      ],
+      "id": "d000007",
+      "impact_metric_ids": [
+        "memory.region_breakdown"
+      ],
+      "message": "The raw DTCM range for coms6 differs from the profile; the raw definition is authoritative.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "trace_profile_address_region_mismatch",
+      "evidence": [
+        {
+          "source_line": 32
+        }
+      ],
+      "id": "d000008",
+      "impact_metric_ids": [
+        "memory.region_breakdown"
+      ],
+      "message": "The raw DTCM range for coms7 differs from the profile; the raw definition is authoritative.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "unmatched_fu_issues",
+      "evidence": [
+        {
+          "source_line": 370058
+        },
+        {
+          "source_line": 370066
+        },
+        {
+          "source_line": 370074
+        },
+        {
+          "source_line": 370082
+        },
+        {
+          "source_line": 370090
+        },
+        {
+          "source_line": 370098
+        },
+        {
+          "source_line": 370106
+        },
+        {
+          "source_line": 370114
+        },
+        {
+          "source_line": 370122
+        },
+        {
+          "source_line": 370130
+        },
+        {
+          "source_line": 370138
+        },
+        {
+          "source_line": 370146
+        },
+        {
+          "source_line": 370154
+        },
+        {
+          "source_line": 370162
+        },
+        {
+          "source_line": 370170
+        },
+        {
+          "source_line": 370178
+        }
+      ],
+      "id": "d000009",
+      "impact_metric_ids": [
+        "fu.lane_occupancy"
+      ],
+      "message": "16 FU issues affecting the selected window have no completion.",
+      "remediation": null,
+      "severity": "warning"
+    },
+    {
+      "category": "analysis",
+      "code": "bandwidth_over_calibrated_capacity",
+      "evidence": [],
+      "id": "d000010",
+      "impact_metric_ids": [
+        "memory.dram.peak_window_utilization",
+        "memory.rsram.peak_window_utilization"
+      ],
+      "message": "26 bandwidth bins exceed calibrated shared read-plus-write capacity.",
+      "remediation": null,
+      "severity": "warning"
+    }
+  ],
+  "run_id": "sha256:8a140ede8e1a4134f80118194a2b349af80557f2c4bf171ed602c9f650f5831d",
+  "schema": "gem5_trace_m0_diagnostics",
+  "schema_version": "0.2.0"
+}

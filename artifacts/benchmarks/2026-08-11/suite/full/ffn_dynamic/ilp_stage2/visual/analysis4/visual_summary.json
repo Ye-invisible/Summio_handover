@@ -1,0 +1,30 @@
+{
+  "case_dir": "/workspace/tilelang-samples/samples/final_test/results/suite-no-asymmetric-20260811/full/ffn_dynamic/ilp_stage2",
+  "outputs": {
+    "engine_commands": "/workspace/tilelang-samples/samples/final_test/results/suite-no-asymmetric-20260811/full/ffn_dynamic/ilp_stage2/visual/analysis4/measured_engine_commands.png",
+    "trace_data": "/workspace/tilelang-samples/samples/final_test/results/suite-no-asymmetric-20260811/full/ffn_dynamic/ilp_stage2/visual/analysis4/measured_trace.json",
+    "mapping_summary": "/workspace/tilelang-samples/samples/final_test/results/suite-no-asymmetric-20260811/full/ffn_dynamic/ilp_stage2/visual/analysis4/mapping_summary.json",
+    "event_counts": {
+      "displayed_engine_commands": 28,
+      "displayed_memory_transactions": 0,
+      "total_engine_commands": 5573,
+      "total_memory_transactions": 0
+    },
+    "displayed_cycle_window": [
+      562.0,
+      2081.0
+    ],
+    "engine_event_coverage": {
+      "odma": "dmaPreProc -> dmaEventDone",
+      "tensor_core": "tcStart -> TensorCore Calc done",
+      "vector_core": "Issuing -> Completed MinorExecute events",
+      "complete": true
+    },
+    "unmatched_events": {
+      "odma_end": 1680
+    },
+    "planned": "/workspace/tilelang-samples/samples/final_test/results/suite-no-asymmetric-20260811/full/ffn_dynamic/ilp_stage2/visual/analysis4/planned_ilp.png",
+    "planned_unrolled": "/workspace/tilelang-samples/samples/final_test/results/suite-no-asymmetric-20260811/full/ffn_dynamic/ilp_stage2/visual/analysis4/planned_ilp_unrolled.png",
+    "prediction_vs_measured": "/workspace/tilelang-samples/samples/final_test/results/suite-no-asymmetric-20260811/full/ffn_dynamic/ilp_stage2/visual/analysis4/prediction_vs_measured.md"
+  }
+}

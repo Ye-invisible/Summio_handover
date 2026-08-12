@@ -1,0 +1,13 @@
+{
+  "kernel": "qkv_summa_gemm",
+  "mode": "serial",
+  "num_stages": 0,
+  "pipeline_applied": false,
+  "effective_mode": "serial",
+  "fallback": null,
+  "cycles": 8320,
+  "serial_cycles": null,
+  "speedup_vs_serial": null,
+  "max_abs": 0.00010538101196289062,
+  "mismatched": 0
+}

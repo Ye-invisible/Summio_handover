@@ -1,0 +1,13 @@
+{
+  "kernel": "flash_attention",
+  "mode": "serial",
+  "num_stages": 0,
+  "pipeline_applied": false,
+  "effective_mode": "serial",
+  "fallback": null,
+  "cycles": 81254,
+  "serial_cycles": null,
+  "speedup_vs_serial": null,
+  "max_abs": 0.00390625,
+  "mismatched": 0
+}

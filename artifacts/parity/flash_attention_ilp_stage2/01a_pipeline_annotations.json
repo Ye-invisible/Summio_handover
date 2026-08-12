@@ -1,0 +1,325 @@
+{
+  "body_orders": [
+    "1-0",
+    "1-7",
+    "0-13",
+    "1-2",
+    "1-3",
+    "1-1",
+    "1-4",
+    "1-5",
+    "1-15",
+    "0-12",
+    "1-8",
+    "0-14",
+    "1-6",
+    "1-16",
+    "0-18",
+    "1-9",
+    "0-17",
+    "0-19",
+    "1-10",
+    "1-11"
+  ],
+  "epilogue_orders": [
+    "1-13",
+    "1-12",
+    "1-14",
+    "1-18",
+    "1-17",
+    "1-19"
+  ],
+  "ii": 34,
+  "iterations": 2,
+  "makespan": 52,
+  "prologue_orders": [
+    "0-0",
+    "0-7",
+    "0-2",
+    "0-3",
+    "0-1",
+    "0-4",
+    "0-5",
+    "0-15",
+    "0-8",
+    "0-6",
+    "0-16",
+    "0-9",
+    "0-10",
+    "0-11"
+  ],
+  "runtime_bank_read_delta_parities": {
+    "K_shared": 0,
+    "Q_shared": 0,
+    "V_shared": 0,
+    "acc_s_cast": 0
+  },
+  "runtime_bank_reader_phases": {
+    "K_shared": {
+      "4": 0,
+      "6": 0
+    },
+    "Q_shared": {
+      "4": 1,
+      "6": 0
+    },
+    "V_shared": {
+      "17": 1,
+      "19": 1
+    },
+    "acc_s_cast": {
+      "17": 1,
+      "19": 0
+    }
+  },
+  "runtime_bank_start_phases": {
+    "K_shared": 0,
+    "Q_shared": 1,
+    "V_shared": 1,
+    "acc_s_cast": 1
+  },
+  "runtime_bank_writer_phases": {
+    "K_shared": {
+      "1": 0
+    },
+    "Q_shared": {
+      "3": 1,
+      "5": 0
+    },
+    "V_shared": {
+      "16": 1
+    },
+    "acc_s_cast": {
+      "13": 1,
+      "18": 0
+    }
+  },
+  "runtime_banked_buffers": [
+    {
+      "name": "K_shared",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "Q_shared",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "V_shared",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "acc_s_cast",
+      "shape": [
+        "64",
+        "64"
+      ]
+    }
+  ],
+  "runtime_multiversion_buffers": [],
+  "runtime_resident_banked_buffers": [],
+  "stage_count": 2,
+  "steady_state_max_iter_offset": 1,
+  "tl.sunmmio.pipeline.applied": 1,
+  "tl.sunmmio.pipeline.mode": "ilp",
+  "tl.sunmmio.pipeline.requested": 1,
+  "used_buffers": [
+    {
+      "name": "V_shared_stage",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "Q_shared_stage",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "scores_max_prev",
+      "shape": [
+        "64"
+      ]
+    },
+    {
+      "name": "K_shared",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "src_buffer",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "K_shared_stage",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "scores_scale",
+      "shape": [
+        "64"
+      ]
+    },
+    {
+      "name": "V_shared",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "acc_s_cast_local",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "dst_buffer_acc",
+      "shape": [
+        "4",
+        "32"
+      ]
+    },
+    {
+      "name": "dst_buffer_res",
+      "shape": [
+        "4"
+      ]
+    },
+    {
+      "name": "dst_buffer",
+      "shape": [
+        "64"
+      ]
+    },
+    {
+      "name": "Q_shared",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "dst_buffer",
+      "shape": [
+        "64"
+      ]
+    },
+    {
+      "name": "logsum",
+      "shape": [
+        "64"
+      ]
+    },
+    {
+      "name": "dst_buffer_acc",
+      "shape": [
+        "4",
+        "32"
+      ]
+    },
+    {
+      "name": "acc_o",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "acc_s_cast",
+      "shape": [
+        "64",
+        "64"
+      ]
+    }
+  ],
+  "versioned_buffers": [
+    {
+      "name": "K_shared",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "K_shared_stage",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "Q_shared",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "V_shared",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "V_shared_stage",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "acc_s_cast",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "acc_s_cast_local",
+      "shape": [
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "dst_buffer",
+      "shape": [
+        "64"
+      ]
+    },
+    {
+      "name": "scores_max_prev",
+      "shape": [
+        "64"
+      ]
+    },
+    {
+      "name": "scores_scale",
+      "shape": [
+        "64"
+      ]
+    }
+  ]
+}

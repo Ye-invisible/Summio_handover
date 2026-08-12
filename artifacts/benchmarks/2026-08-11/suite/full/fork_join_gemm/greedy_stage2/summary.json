@@ -1,0 +1,13 @@
+{
+  "kernel": "fork_join_gemm",
+  "mode": "greedy",
+  "num_stages": 2,
+  "pipeline_applied": true,
+  "effective_mode": "greedy",
+  "fallback": null,
+  "cycles": 26444,
+  "serial_cycles": 30986,
+  "speedup_vs_serial": 1.1717591892300712,
+  "max_abs": 0.004566192626953125,
+  "mismatched": 0
+}

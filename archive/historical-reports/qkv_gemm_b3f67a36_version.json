@@ -1,0 +1,23 @@
+{
+  "tilelang": {
+    "path": "/workspace/Tilelang-ilp-offset-fix",
+    "branch": "feature/sunmmio-ilp-pipeline",
+    "commit": "b3f67a3641d5c523ae74006681ff3ee00dd9fb3f",
+    "describe": "b3f67a36-dirty",
+    "package_version": "0.1.8+cuda.gitb3f67a36"
+  },
+  "tilelang_samples": {
+    "commit": "025096215dcbf201bc2c92cd918141d99e88975b",
+    "branch": "main",
+    "describe": "0250962-dirty"
+  },
+  "gem5": {"version": "a4e", "commit": "b386eb16"},
+  "profiler": {
+    "gem5_cli": "0.2.1",
+    "profile": "a4e-800mhz-0720",
+    "profile_version": "2026-07-20-m0.1",
+    "clock_hz": 800000000
+  },
+  "python": "3.10.12",
+  "runs": {"serial": "sunsim_run_0237", "greedy_stage2": "sunsim_run_0238"}
+}

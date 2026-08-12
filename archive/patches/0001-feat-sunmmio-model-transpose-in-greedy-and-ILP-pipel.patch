@@ -1,0 +1,223 @@
+From 8e7ee8e88920c272cc4e34df5b5465882474a598 Mon Sep 17 00:00:00 2001
+From: Ye-invisible <ysmjcxr9e@163.com>
+Date: Wed, 5 Aug 2026 14:55:17 +0800
+Subject: [PATCH] feat(sunmmio): model transpose in greedy and ILP pipelines
+
+---
+ src/target/sunmmio/cost_model.cc              |  19 +---
+ .../resource_types_for_ilp.h                  |   8 +-
+ .../sunmmio_pipeline_planning_ilp.cc          |   3 +-
+ .../test_sunmmio_pipeline_ilp_async_ops.py    | 102 ++++++++++++++++++
+ 4 files changed, 111 insertions(+), 21 deletions(-)
+
+diff --git a/src/target/sunmmio/cost_model.cc b/src/target/sunmmio/cost_model.cc
+index 70474945..18006b6f 100644
+--- a/src/target/sunmmio/cost_model.cc
++++ b/src/target/sunmmio/cost_model.cc
+@@ -33,8 +33,6 @@ struct ODMACost {
+     kDmaBytesPerCycle = 1024,
+     kLayoutTransformStartupLatency = 10,
+     kLayoutTransformBytesPerCycle = 512,
+-    kTransposeStartupLatency = 10,
+-    kTransposeBytesPerCycle = 512,
+     kBroadcastHorizontalBytesPerCycle = 1024,
+     kBroadcastVerticalBytesPerCycle = 2048,
+   };
+@@ -342,20 +340,6 @@ float CostModel::EstimateODMADelay(const tir::Stmt &stmt) {
+      * transfer. */
+     return ODMACost::kLayoutTransformStartupLatency +
+            ceil_div(total_bytes, ODMACost::kLayoutTransformBytesPerCycle);
+-  } else if (call->op.same_as(Op::Get("tl.sunmmio_transpose"))) {
+-    BufferRegion src_region = NormalizeToBufferRegion(call->args[0]);
+-    int total_elements = 1;
+-    for (const Range &range : src_region->region) {
+-      ICHECK(range->extent.as<IntImmNode>())
+-          << "ODMA sunmmio_transpose source extents must be IntImm: " << stmt;
+-      total_elements *= range->extent.as<IntImmNode>()->value;
+-    }
+-    int bytes_per_element = ceil_div(src_region->buffer->dtype.bits() *
+-                                         src_region->buffer->dtype.lanes(),
+-                                     8);
+-    int total_bytes = total_elements * bytes_per_element;
+-    return ODMACost::kTransposeStartupLatency +
+-           ceil_div(total_bytes, ODMACost::kTransposeBytesPerCycle);
+   } else if (call->op.same_as(Op::Get("tl.broadcast_"))) {
+     ICHECK(call->args[kBroadcastArgDirection].as<IntImmNode>())
+         << "ODMA broadcast direction must be IntImm: " << stmt;
+@@ -770,7 +754,8 @@ float CostModel::EstimateODMADelay(const tir::Stmt &stmt) {
+   ICHECK(call) << "ODMA evaluate body must be a CallNode: " << stmt;
+ 
+   if (call->op.same_as(Op::Get("tl.dma_copy")) ||
+-      call->op.same_as(Op::Get("tl.sunmmio_layout_transform"))) {
++      call->op.same_as(Op::Get("tl.sunmmio_layout_transform")) ||
++      call->op.same_as(Op::Get("tl.sunmmio_transpose"))) {
+     BufferRegion src = NormalizeToBufferRegion(call->args[0]);
+     BufferRegion dst = NormalizeToBufferRegion(call->args[1]);
+     int64_t bytes = GetRegionBytes(src, stmt);
+diff --git a/src/transform/sunmmio_pipeline_planning/resource_types_for_ilp.h b/src/transform/sunmmio_pipeline_planning/resource_types_for_ilp.h
+index 3bb94004..98448f23 100644
+--- a/src/transform/sunmmio_pipeline_planning/resource_types_for_ilp.h
++++ b/src/transform/sunmmio_pipeline_planning/resource_types_for_ilp.h
+@@ -30,8 +30,9 @@ enum class IlpResourceType : int {
+ };
+ 
+ template <typename AccessInfoLike>
+-std::vector<int> BuildIlpResources(const Stmt &stmt, DeviceType type,
+-                                   const std::vector<AccessInfoLike> &accesses) {
++std::vector<int>
++BuildIlpResources(const Stmt &stmt, DeviceType type,
++                  const std::vector<AccessInfoLike> &accesses) {
+   std::vector<int> resources;
+   auto add_resource = [&](int resource) {
+     if (std::find(resources.begin(), resources.end(), resource) ==
+@@ -69,7 +70,8 @@ std::vector<int> BuildIlpResources(const Stmt &stmt, DeviceType type,
+     if (const auto *call = eval->value.as<CallNode>()) {
+       if (call->op.same_as(Op::Get("tl.dma_copy")) ||
+           call->op.same_as(Op::Get("tl.broadcast_")) ||
+-          call->op.same_as(Op::Get("tl.sunmmio_layout_transform"))) {
++          call->op.same_as(Op::Get("tl.sunmmio_layout_transform")) ||
++          call->op.same_as(Op::Get("tl.sunmmio_transpose"))) {
+         BufferRegion src_region = NormalizeToBufferRegion(call->args[0]);
+         // broadcast_ argument layout is:
+         //   args[0] = src region
+diff --git a/src/transform/sunmmio_pipeline_planning_ilp.cc b/src/transform/sunmmio_pipeline_planning_ilp.cc
+index 2bca6d97..7d47d537 100644
+--- a/src/transform/sunmmio_pipeline_planning_ilp.cc
++++ b/src/transform/sunmmio_pipeline_planning_ilp.cc
+@@ -1253,7 +1253,8 @@ private:
+         AddAccess(NormalizeToBufferRegion(call->args[1]), true);
+         return;
+       }
+-      if (call->op.same_as(sunmmio_layout_transform())) {
++      if (call->op.same_as(sunmmio_layout_transform()) ||
++          call->op.same_as(sunmmio_transpose())) {
+         AddAccess(NormalizeToBufferRegion(call->args[0]), false);
+         AddAccess(NormalizeToBufferRegion(call->args[1]), true);
+         return;
+diff --git a/testing/python/transform/test_sunmmio_pipeline_ilp_async_ops.py b/testing/python/transform/test_sunmmio_pipeline_ilp_async_ops.py
+index 0445bd2c..65e410b4 100644
+--- a/testing/python/transform/test_sunmmio_pipeline_ilp_async_ops.py
++++ b/testing/python/transform/test_sunmmio_pipeline_ilp_async_ops.py
+@@ -64,6 +64,50 @@ def _make_layout_transform_pipeline():
+     )
+ 
+ 
++def _make_transpose_pipeline():
++    A = tir.decl_buffer((8, 32, 32), "float32", name="A")
++    B = tir.decl_buffer((8, 32, 32), "float32", name="B")
++    src = tir.decl_buffer((32, 32), "float32", name="src", scope="shared.rsram")
++    dst = tir.decl_buffer((32, 32), "float32", name="dst", scope="shared.rsram")
++    k = tir.Var("k", "int32")
++
++    body = tir.SeqStmt(
++        [
++            _async_call(
++                "tl.dma_copy",
++                _region(A, [k, 0, 0], 1, [1, 32, 32]),
++                _region(src, [0, 0], 2, [32, 32]),
++                0,
++            ),
++            _async_call(
++                "tl.sunmmio_transpose",
++                _region(src, [0, 0], 1, [32, 32]),
++                _region(dst, [0, 0], 2, [32, 32]),
++            ),
++            _async_call(
++                "tl.dma_copy",
++                _region(dst, [0, 0], 1, [32, 32]),
++                _region(B, [k, 0, 0], 2, [1, 32, 32]),
++                0,
++            ),
++        ]
++    )
++    loop = tir.For(
++        k,
++        0,
++        8,
++        tir.ForKind.SERIAL,
++        body,
++        annotations={"num_stages": tir.IntImm("int32", 2)},
++    )
++    root = tir.Block([], [], [], "root", loop, alloc_buffers=[src, dst])
++    return tir.PrimFunc(
++        [A.data, B.data],
++        tir.BlockRealize([], True, root),
++        buffer_map={A.data: A, B.data: B},
++    )
++
++
+ @contextmanager
+ def _scoped_env(updates):
+     old = {key: os.environ.get(key) for key in updates}
+@@ -78,6 +122,23 @@ def _scoped_env(updates):
+                 os.environ[key] = value
+ 
+ 
++def _assert_injected_transpose(mod, expected_shape):
++    transpose_calls = []
++    allocated_shapes = {}
++
++    def collect(node):
++        if isinstance(node, tir.Call) and isinstance(node.op, tvm.ir.Op) and node.op.name == "tl.sunmmio_transpose":
++            transpose_calls.append(node)
++        if isinstance(node, tir.Block):
++            for buffer in node.alloc_buffers:
++                allocated_shapes[str(buffer.name)] = tuple(int(dim) for dim in buffer.shape)
++
++    tir.stmt_functor.post_order_visit(mod["main"].body, collect)
++    assert transpose_calls
++    assert allocated_shapes["src"] == expected_shape
++    assert allocated_shapes["dst"] == expected_shape
++
++
+ def test_ilp_models_layout_transform_destination_as_write(tmp_path):
+     problem_path = tmp_path / "layout_transform_ilp_problem.json"
+     target = tvm.target.Target(SUNMMIO_TARGET_DESC)
+@@ -98,3 +159,44 @@ def test_ilp_models_layout_transform_destination_as_write(tmp_path):
+     assert problem["N"] == 3
+     assert [1, 2] in problem["dep_edges"]
+     assert problem["delta"]["1,2"] == 0
++
++
++def test_ilp_models_transpose_as_odma_read_write(tmp_path):
++    problem_path = tmp_path / "transpose_ilp_problem.json"
++    target = tvm.target.Target(SUNMMIO_TARGET_DESC)
++    mod = tvm.IRModule.from_expr(_make_transpose_pipeline().with_attr("global_symbol", "main"))
++
++    with (
++        tvm.target.Target(target),
++        _scoped_env(
++            {
++                "TL_SUNMMIO_FASTER": "20",
++                "TL_SUNMMIO_ILP_PROBLEM_JSON": problem_path,
++            }
++        ),
++    ):
++        planned = tl.transform.SunmmioPipelinePlanningILP(debug=False)(mod)
++
++    problem = json.loads(problem_path.read_text(encoding="utf-8"))
++    assert problem["N"] == 3
++    assert [0, 1] in problem["dep_edges"]
++    assert [1, 2] in problem["dep_edges"]
++    assert 2 in problem["commands"]["1"]["resources"]
++
++    loop = planned["main"].body.block.body
++    assert bool(loop.annotations["tl.sunmmio.pipeline.applied"])
++    _assert_injected_transpose(tl.transform.InjectSunmmioPipelineILP()(planned), (32, 32))
++
++
++def test_greedy_pipelines_transpose():
++    target = tvm.target.Target(SUNMMIO_TARGET_DESC)
++    mod = tvm.IRModule.from_expr(_make_transpose_pipeline().with_attr("global_symbol", "main"))
++
++    with tvm.target.Target(target):
++        planned = tl.transform.SunmmioPipelinePlanning(debug=False)(mod)
++
++    loop = planned["main"].body.block.body
++    assert bool(loop.annotations["tl.sunmmio.pipeline.applied"])
++    body_orders = [str(order) for order in loop.annotations["body_orders"]]
++    assert any(order.endswith("-1") for order in body_orders)
++    _assert_injected_transpose(tl.transform.InjectSunmmioPipeline()(planned), (2, 32, 32))
+-- 
+2.34.1
+

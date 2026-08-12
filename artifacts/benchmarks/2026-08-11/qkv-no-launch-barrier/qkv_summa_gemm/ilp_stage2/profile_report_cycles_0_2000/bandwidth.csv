@@ -1,0 +1,155 @@
+bin_index,start_cycle,end_cycle_exclusive,elapsed_cycles,region,row_kind,requestor,read_bytes,write_bytes,total_bytes,average_bytes_per_cycle,peak_bytes_per_cycle,capacity_fraction,capacity_model,availability,origins,reason
+1,10,20,10,DTCM,aggregate,all,128,0,128,12.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+1,10,20,10,DTCM,requestor,cpu_data,128,0,128,12.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+3,30,40,10,DTCM,aggregate,all,0,128,128,12.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+3,30,40,10,DTCM,requestor,cpu_data,0,128,128,12.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+5,50,60,10,RSRAM,aggregate,all,32768,0,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+5,50,60,10,RSRAM,requestor,vlsu,32768,0,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+8,80,90,10,DTCM,aggregate,all,0,384,384,38.4,,,,partial,derived_from_trace,No calibrated peak for this region.
+8,80,90,10,DTCM,requestor,cpu_data,0,384,384,38.4,,,,partial,derived_from_trace,No calibrated peak for this region.
+9,90,100,10,DTCM,aggregate,all,0,1280,1280,128,,,,partial,derived_from_trace,No calibrated peak for this region.
+9,90,100,10,DTCM,requestor,cpu_data,0,1280,1280,128,,,,partial,derived_from_trace,No calibrated peak for this region.
+10,100,110,10,DTCM,aggregate,all,384,0,384,38.4,,,,partial,derived_from_trace,No calibrated peak for this region.
+10,100,110,10,DTCM,requestor,cpu_data,384,0,384,38.4,,,,partial,derived_from_trace,No calibrated peak for this region.
+11,110,120,10,RSRAM,aggregate,all,0,24576,24576,2457.6,1024,2.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+11,110,120,10,RSRAM,requestor,vlsu,0,24576,24576,2457.6,1024,2.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+12,120,130,10,RSRAM,aggregate,all,0,8192,8192,819.2,1024,0.8,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+12,120,130,10,RSRAM,requestor,vlsu,0,8192,8192,819.2,1024,0.8,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+13,130,140,10,RSRAM,aggregate,all,0,32768,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+13,130,140,10,RSRAM,requestor,vlsu,0,32768,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+20,200,210,10,DRAM,aggregate,all,32768,0,32768,3276.8,24000,0.136533333333,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+20,200,210,10,DRAM,requestor,odma0,32768,0,32768,3276.8,24000,0.136533333333,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+20,200,210,10,RSRAM,aggregate,all,0,32768,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+20,200,210,10,RSRAM,requestor,odma0,0,32768,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+25,250,260,10,ASRAM1,aggregate,all,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+25,250,260,10,ASRAM1,requestor,odma1,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+25,250,260,10,RSRAM,aggregate,all,32768,0,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+25,250,260,10,RSRAM,requestor,odma1,32768,0,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+32,320,330,10,ASRAM0,aggregate,all,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+32,320,330,10,ASRAM0,requestor,odma1,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+32,320,330,10,RSRAM,aggregate,all,32768,0,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+32,320,330,10,RSRAM,requestor,odma1,32768,0,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+33,330,340,10,DRAM,aggregate,all,32768,0,32768,3276.8,24000,0.136533333333,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+33,330,340,10,DRAM,requestor,odma0,32768,0,32768,3276.8,24000,0.136533333333,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+33,330,340,10,WSRAM0,aggregate,all,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+33,330,340,10,WSRAM0,requestor,odma0,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+36,360,370,10,ASRAM1,aggregate,all,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+36,360,370,10,ASRAM1,requestor,tensor,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+36,360,370,10,RSRAM,aggregate,all,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+36,360,370,10,RSRAM,requestor,tensor,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+36,360,370,10,WSRAM0,aggregate,all,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+36,360,370,10,WSRAM0,requestor,tensor,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+42,420,430,10,DRAM,aggregate,all,16384,0,16384,1638.4,24000,0.0682666666667,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+42,420,430,10,DRAM,requestor,odma0,16384,0,16384,1638.4,24000,0.0682666666667,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+43,430,440,10,DRAM,aggregate,all,16384,0,16384,1638.4,24000,0.0682666666667,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+43,430,440,10,DRAM,requestor,odma0,16384,0,16384,1638.4,24000,0.0682666666667,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+43,430,440,10,RSRAM,aggregate,all,0,32768,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+43,430,440,10,RSRAM,requestor,odma0,0,32768,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+44,440,450,10,ASRAM0,aggregate,all,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+44,440,450,10,ASRAM0,requestor,tensor,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+44,440,450,10,RSRAM,aggregate,all,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+44,440,450,10,RSRAM,requestor,tensor,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+44,440,450,10,WSRAM0,aggregate,all,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+44,440,450,10,WSRAM0,requestor,tensor,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+45,450,460,10,RSRAM,aggregate,all,16384,0,16384,1638.4,1024,1.6,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+45,450,460,10,RSRAM,requestor,odma1,16384,0,16384,1638.4,1024,1.6,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+46,460,470,10,ASRAM1,aggregate,all,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+46,460,470,10,ASRAM1,requestor,odma1,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+46,460,470,10,RSRAM,aggregate,all,16384,0,16384,1638.4,1024,1.6,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+46,460,470,10,RSRAM,requestor,odma1,16384,0,16384,1638.4,1024,1.6,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+53,530,540,10,ASRAM0,aggregate,all,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+53,530,540,10,ASRAM0,requestor,odma1,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+53,530,540,10,RSRAM,aggregate,all,32768,0,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+53,530,540,10,RSRAM,requestor,odma1,32768,0,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+54,540,550,10,DRAM,aggregate,all,32768,0,32768,3276.8,24000,0.136533333333,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+54,540,550,10,DRAM,requestor,odma0,32768,0,32768,3276.8,24000,0.136533333333,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+54,540,550,10,WSRAM1,aggregate,all,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+54,540,550,10,WSRAM1,requestor,odma0,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+56,560,570,10,ASRAM1,aggregate,all,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+56,560,570,10,ASRAM1,requestor,tensor,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+56,560,570,10,RSRAM,aggregate,all,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+56,560,570,10,RSRAM,requestor,tensor,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+56,560,570,10,WSRAM1,aggregate,all,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+56,560,570,10,WSRAM1,requestor,tensor,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+63,630,640,10,DRAM,aggregate,all,32768,0,32768,3276.8,24000,0.136533333333,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+63,630,640,10,DRAM,requestor,odma0,32768,0,32768,3276.8,24000,0.136533333333,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+63,630,640,10,RSRAM,aggregate,all,0,32768,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+63,630,640,10,RSRAM,requestor,odma0,0,32768,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+65,650,660,10,ASRAM0,aggregate,all,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+65,650,660,10,ASRAM0,requestor,tensor,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+65,650,660,10,RSRAM,aggregate,all,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+65,650,660,10,RSRAM,requestor,tensor,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+65,650,660,10,WSRAM1,aggregate,all,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+65,650,660,10,WSRAM1,requestor,tensor,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+66,660,670,10,ASRAM1,aggregate,all,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+66,660,670,10,ASRAM1,requestor,odma1,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+66,660,670,10,RSRAM,aggregate,all,32768,0,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+66,660,670,10,RSRAM,requestor,odma1,32768,0,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+73,730,740,10,ASRAM0,aggregate,all,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+73,730,740,10,ASRAM0,requestor,odma1,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+73,730,740,10,RSRAM,aggregate,all,32768,0,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+73,730,740,10,RSRAM,requestor,odma1,32768,0,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+74,740,750,10,DRAM,aggregate,all,32768,0,32768,3276.8,24000,0.136533333333,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+74,740,750,10,DRAM,requestor,odma0,32768,0,32768,3276.8,24000,0.136533333333,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+74,740,750,10,WSRAM0,aggregate,all,0,16384,16384,1638.4,,,,partial,derived_from_trace,No calibrated peak for this region.
+74,740,750,10,WSRAM0,requestor,odma0,0,16384,16384,1638.4,,,,partial,derived_from_trace,No calibrated peak for this region.
+75,750,760,10,WSRAM0,aggregate,all,0,16384,16384,1638.4,,,,partial,derived_from_trace,No calibrated peak for this region.
+75,750,760,10,WSRAM0,requestor,odma0,0,16384,16384,1638.4,,,,partial,derived_from_trace,No calibrated peak for this region.
+77,770,780,10,ASRAM1,aggregate,all,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+77,770,780,10,ASRAM1,requestor,tensor,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+77,770,780,10,RSRAM,aggregate,all,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+77,770,780,10,RSRAM,requestor,tensor,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+77,770,780,10,WSRAM0,aggregate,all,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+77,770,780,10,WSRAM0,requestor,tensor,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+83,830,840,10,DRAM,aggregate,all,16384,0,16384,1638.4,24000,0.0682666666667,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+83,830,840,10,DRAM,requestor,odma0,16384,0,16384,1638.4,24000,0.0682666666667,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+84,840,850,10,DRAM,aggregate,all,16384,0,16384,1638.4,24000,0.0682666666667,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+84,840,850,10,DRAM,requestor,odma0,16384,0,16384,1638.4,24000,0.0682666666667,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+84,840,850,10,RSRAM,aggregate,all,0,32768,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+84,840,850,10,RSRAM,requestor,odma0,0,32768,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+85,850,860,10,ASRAM0,aggregate,all,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+85,850,860,10,ASRAM0,requestor,tensor,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+85,850,860,10,RSRAM,aggregate,all,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+85,850,860,10,RSRAM,requestor,tensor,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+85,850,860,10,WSRAM0,aggregate,all,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+85,850,860,10,WSRAM0,requestor,tensor,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+86,860,870,10,ASRAM1,aggregate,all,0,16384,16384,1638.4,,,,partial,derived_from_trace,No calibrated peak for this region.
+86,860,870,10,ASRAM1,requestor,odma1,0,16384,16384,1638.4,,,,partial,derived_from_trace,No calibrated peak for this region.
+86,860,870,10,RSRAM,aggregate,all,16384,0,16384,1638.4,1024,1.6,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+86,860,870,10,RSRAM,requestor,odma1,16384,0,16384,1638.4,1024,1.6,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+87,870,880,10,ASRAM1,aggregate,all,0,16384,16384,1638.4,,,,partial,derived_from_trace,No calibrated peak for this region.
+87,870,880,10,ASRAM1,requestor,odma1,0,16384,16384,1638.4,,,,partial,derived_from_trace,No calibrated peak for this region.
+87,870,880,10,RSRAM,aggregate,all,16384,0,16384,1638.4,1024,1.6,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+87,870,880,10,RSRAM,requestor,odma1,16384,0,16384,1638.4,1024,1.6,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+93,930,940,10,ASRAM0,aggregate,all,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+93,930,940,10,ASRAM0,requestor,odma1,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+93,930,940,10,RSRAM,aggregate,all,32768,0,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+93,930,940,10,RSRAM,requestor,odma1,32768,0,32768,3276.8,1024,3.2,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+95,950,960,10,DRAM,aggregate,all,32768,0,32768,3276.8,24000,0.136533333333,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+95,950,960,10,DRAM,requestor,odma0,32768,0,32768,3276.8,24000,0.136533333333,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+95,950,960,10,WSRAM1,aggregate,all,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+95,950,960,10,WSRAM1,requestor,odma0,0,32768,32768,3276.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+97,970,980,10,ASRAM1,aggregate,all,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+97,970,980,10,ASRAM1,requestor,tensor,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+97,970,980,10,RSRAM,aggregate,all,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+97,970,980,10,RSRAM,requestor,tensor,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+97,970,980,10,WSRAM1,aggregate,all,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+97,970,980,10,WSRAM1,requestor,tensor,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+101,1010,1020,10,ASRAM0,aggregate,all,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+101,1010,1020,10,ASRAM0,requestor,tensor,65536,0,65536,6553.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+101,1010,1020,10,RSRAM,aggregate,all,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+101,1010,1020,10,RSRAM,requestor,tensor,32768,32768,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+101,1010,1020,10,WSRAM1,aggregate,all,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+101,1010,1020,10,WSRAM1,requestor,tensor,131072,0,131072,13107.2,,,,partial,derived_from_trace,No calibrated peak for this region.
+107,1070,1080,10,DRAM,aggregate,all,0,65536,65536,6553.6,24000,0.273066666667,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+107,1070,1080,10,DRAM,requestor,odma0,0,65536,65536,6553.6,24000,0.273066666667,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+107,1070,1080,10,DTCM,aggregate,all,128,0,128,12.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+107,1070,1080,10,DTCM,requestor,cpu_data,128,0,128,12.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+107,1070,1080,10,RSRAM,aggregate,all,65536,0,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+107,1070,1080,10,RSRAM,requestor,odma0,65536,0,65536,6553.6,1024,6.4,shared_read_plus_write,available,derived_from_trace+profile_calibrated,
+108,1080,1090,10,DTCM,aggregate,all,896,0,896,89.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+108,1080,1090,10,DTCM,requestor,cpu_data,896,0,896,89.6,,,,partial,derived_from_trace,No calibrated peak for this region.
+109,1090,1100,10,DTCM,aggregate,all,640,0,640,64,,,,partial,derived_from_trace,No calibrated peak for this region.
+109,1090,1100,10,DTCM,requestor,cpu_data,640,0,640,64,,,,partial,derived_from_trace,No calibrated peak for this region.
+110,1100,1110,10,DTCM,aggregate,all,128,0,128,12.8,,,,partial,derived_from_trace,No calibrated peak for this region.
+110,1100,1110,10,DTCM,requestor,cpu_data,128,0,128,12.8,,,,partial,derived_from_trace,No calibrated peak for this region.

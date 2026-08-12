@@ -1,0 +1,126 @@
+{
+  "body_orders": [
+    "1-0",
+    "0-5",
+    "1-1",
+    "1-2",
+    "1-3",
+    "1-4"
+  ],
+  "epilogue_orders": [
+    "1-5"
+  ],
+  "ii": 6,
+  "iterations": 2,
+  "makespan": 8,
+  "prologue_orders": [
+    "0-0",
+    "0-1",
+    "0-2",
+    "0-3",
+    "0-4"
+  ],
+  "runtime_bank_read_delta_parities": {
+    "A_shared": 0,
+    "B_shared": 0
+  },
+  "runtime_bank_reader_phases": {
+    "A_shared": {
+      "3": 1,
+      "5": 0
+    },
+    "B_shared": {
+      "3": 1,
+      "5": 1
+    }
+  },
+  "runtime_bank_start_phases": {
+    "A_shared": 1,
+    "B_shared": 1
+  },
+  "runtime_bank_writer_phases": {
+    "A_shared": {
+      "1": 1,
+      "4": 0
+    },
+    "B_shared": {
+      "2": 1
+    }
+  },
+  "runtime_banked_buffers": [
+    {
+      "name": "A_shared",
+      "shape": [
+        "32",
+        "32"
+      ]
+    },
+    {
+      "name": "B_shared",
+      "shape": [
+        "32",
+        "32"
+      ]
+    }
+  ],
+  "runtime_multiversion_buffers": [],
+  "runtime_resident_banked_buffers": [],
+  "stage_count": 2,
+  "steady_state_max_iter_offset": 1,
+  "tl.sunmmio.pipeline.applied": 1,
+  "tl.sunmmio.pipeline.mode": "ilp",
+  "tl.sunmmio.pipeline.requested": 1,
+  "used_buffers": [
+    {
+      "name": "C_shared",
+      "shape": [
+        "32",
+        "32"
+      ]
+    },
+    {
+      "name": "B_shared",
+      "shape": [
+        "32",
+        "32"
+      ]
+    },
+    {
+      "name": "A_rsram_stage",
+      "shape": [
+        "32",
+        "32"
+      ]
+    },
+    {
+      "name": "A_shared",
+      "shape": [
+        "32",
+        "32"
+      ]
+    }
+  ],
+  "versioned_buffers": [
+    {
+      "name": "A_rsram_stage",
+      "shape": [
+        "32",
+        "32"
+      ]
+    },
+    {
+      "name": "A_shared",
+      "shape": [
+        "32",
+        "32"
+      ]
+    },
+    {
+      "name": "B_shared",
+      "shape": [
+        "32",
+        "32"
+      ]
+    }
+  ]
+}
