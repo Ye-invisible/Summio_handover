@@ -48,3 +48,11 @@ def test_validation_uses_repository_package_name():
         text = path.read_text(encoding="utf-8")
         assert "samples.final_test" not in text
         assert "validation.tests" not in text
+
+
+def test_documented_runtime_support_boundary_is_preserved():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    known_issues = (ROOT / "docs/guides/known-issues.md").read_text(encoding="utf-8")
+    assert "num_stages=2" in readme
+    assert "暂不支持 pipeline 中的 `tl.sunmmio_transpose`" in known_issues
+    assert "不同 version 的指针仍落到同一物理位置" in known_issues
